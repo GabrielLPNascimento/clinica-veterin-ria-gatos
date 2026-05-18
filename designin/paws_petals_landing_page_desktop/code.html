@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Paws &amp; Petals Veterinary Clinic</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#f5f0ec",
+                      "on-secondary-fixed-variant": "#753411",
+                      "on-primary-fixed": "#062104",
+                      "on-tertiary-fixed-variant": "#3a4b39",
+                      "on-primary-fixed-variant": "#324e2a",
+                      "on-surface-variant": "#434840",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#536451",
+                      "secondary-fixed-dim": "#ffb694",
+                      "surface-container-low": "#f8f2ef",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#496640",
+                      "background": "#fef8f5",
+                      "surface-variant": "#e7e1de",
+                      "secondary-container": "#fea276",
+                      "primary-fixed": "#caecbc",
+                      "secondary-fixed": "#ffdbcc",
+                      "on-error": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed": "#d4e8cf",
+                      "tertiary": "#3b4c3a",
+                      "surface-bright": "#fef8f5",
+                      "tertiary-fixed-dim": "#b9ccb4",
+                      "surface-container-high": "#ede7e4",
+                      "on-background": "#1d1b19",
+                      "surface-container": "#f2ede9",
+                      "on-primary-container": "#c2e4b4",
+                      "on-tertiary-fixed": "#101f10",
+                      "on-surface": "#1d1b19",
+                      "surface-container-highest": "#e7e1de",
+                      "primary-container": "#4a6741",
+                      "secondary": "#924b26",
+                      "outline-variant": "#c3c8bd",
+                      "on-primary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "primary": "#334f2b",
+                      "inverse-primary": "#afd0a1",
+                      "inverse-surface": "#32302e",
+                      "on-tertiary-container": "#cce0c8",
+                      "on-secondary-fixed": "#351000",
+                      "primary-fixed-dim": "#afd0a1",
+                      "on-secondary-container": "#783613",
+                      "error": "#ba1a1a",
+                      "outline": "#73796f",
+                      "surface-dim": "#ded9d6",
+                      "surface-container-lowest": "#ffffff",
+                      "surface": "#fef8f5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "gutter": "32px",
+                      "section-gap": "120px",
+                      "margin-desktop": "64px",
+                      "stack-sm": "8px",
+                      "stack-md": "16px",
+                      "stack-lg": "24px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Playfair Display"
+                      ],
+                      "headline-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "display-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "body-md": [
+                              "DM Sans"
+                      ],
+                      "body-sm": [
+                              "DM Sans"
+                      ],
+                      "label-md": [
+                              "DM Sans"
+                      ],
+                      "headline-sm": [
+                              "Playfair Display"
+                      ],
+                      "body-lg": [
+                              "DM Sans"
+                      ],
+                      "headline-lg": [
+                              "Playfair Display"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "56px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .shadow-ambient {
+            box-shadow: 0 4px 30px rgba(44, 42, 40, 0.04);
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(44, 42, 40, 0.08);
+        }
+      </style>
+</head>
+<body class="bg-[#FAF7F2] text-[#2C2A28] antialiased">
+<!-- Scroll Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary z-[60] w-1/3"></div>
+<!-- Section 1: Hero -->
+<header class="relative min-h-screen flex flex-col justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Hero Image" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsUPUVkVqiN-YhYqkaKutx-FGpHjlnqeC1_OV3k8oBgn6g7xpIWNQW8uUaxSzALZML2LNBjxTfYwrtCxGcTHEnfYyk7t6ZZgEnPZ7x7EAyL_qTggWxptVzF-jzA7ANmXEvpdVpw2CXYEXar1zCZNVarovDziznQ1xbX_VBBDaQTQsLp0Zeay7bGddPKGl6g5SikD5SbeKNcYjFstqGjT8xJD8QbDkFL58pDmthbzBgPtA6xFJJGXt-Cd4_GUTS_BBgiXQeHGWxHWJn"/>
+<div class="absolute inset-0 bg-black/30"></div>
+</div>
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-white/10 flex justify-between items-center px-margin-desktop py-stack-md max-w-container-max mx-auto md:px-margin-desktop px-margin-mobile">
+<div class="font-display-lg text-display-lg italic text-on-primary dark:text-inverse-on-surface text-3xl md:text-4xl">Paws &amp; Petals</div>
+<div class="hidden md:flex space-x-8 font-label-md text-label-md">
+<a class="text-on-primary dark:text-inverse-on-surface opacity-80 hover:opacity-100 transition-opacity duration-300" href="#about">About</a>
+<a class="text-on-primary dark:text-inverse-on-surface opacity-80 hover:opacity-100 transition-opacity duration-300" href="#services">Services</a>
+<a class="text-on-primary dark:text-inverse-on-surface opacity-80 hover:opacity-100 transition-opacity duration-300" href="#team">Team</a>
+<a class="text-on-primary dark:text-inverse-on-surface opacity-80 hover:opacity-100 transition-opacity duration-300" href="#testimonials">Testimonials</a>
+<a class="text-on-primary dark:text-inverse-on-surface opacity-80 hover:opacity-100 transition-opacity duration-300" href="#contact">Contact</a>
+</div>
+<a class="bg-[#C4724A] text-on-primary font-label-md text-label-md py-3 px-6 rounded-full hover:scale-95 transition-transform" href="#book">Book Now</a>
+</nav>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<h1 class="font-display-lg text-display-lg italic text-on-primary mb-6 drop-shadow-lg">Paws &amp; Petals</h1>
+<div class="w-20 h-[2px] bg-[#C4724A] mx-auto mb-6"></div>
+<p class="font-headline-sm text-headline-sm text-on-primary mb-10 drop-shadow-md">Excellence in every heartbeat</p>
+<a class="inline-block bg-[#C4724A] text-on-primary font-label-md text-label-md py-4 px-8 rounded-full hover:scale-95 transition-transform shadow-lg" href="#book">Book a Consultation</a>
+</div>
+</header>
+<!-- Section 2: About Us -->
+<section class="relative z-20 bg-[#FAF7F2] -mt-16 rounded-t-[40px] pt-section-gap pb-section-gap px-margin-mobile md:px-margin-desktop" id="about">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-gutter items-center">
+<div class="space-y-6">
+<h2 class="font-headline-lg text-headline-lg text-[#2C2A28]">Nurturing Excellence in Veterinary Care</h2>
+<div class="w-16 h-px bg-[#E8E0D5]"></div>
+<p class="font-body-md text-body-md text-[#2C2A28]/80 leading-relaxed">
+                    At Paws &amp; Petals, we believe in a holistic approach to pet health. Our clinic is designed to be a calming environment, reducing the stress often associated with veterinary visits. We combine state-of-the-art medical technology with a gentle, compassionate touch to ensure your pet receives the highest standard of care.
+                </p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+<div class="bg-white p-6 rounded-[24px] shadow-ambient hover-lift text-center">
+<span class="material-symbols-outlined text-[#4A6741] text-3xl mb-2" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<h3 class="font-label-md text-label-md mb-1">Compassionate</h3>
+<p class="font-body-sm text-body-sm text-[#2C2A28]/60">Heart-led care</p>
+</div>
+<div class="bg-white p-6 rounded-[24px] shadow-ambient hover-lift text-center">
+<span class="material-symbols-outlined text-[#4A6741] text-3xl mb-2" data-icon="science" style="font-variation-settings: 'FILL' 1;">science</span>
+<h3 class="font-label-md text-label-md mb-1">Advanced</h3>
+<p class="font-body-sm text-body-sm text-[#2C2A28]/60">Modern medicine</p>
+</div>
+<div class="bg-white p-6 rounded-[24px] shadow-ambient hover-lift text-center">
+<span class="material-symbols-outlined text-[#4A6741] text-3xl mb-2" data-icon="spa" style="font-variation-settings: 'FILL' 1;">spa</span>
+<h3 class="font-label-md text-label-md mb-1">Calming</h3>
+<p class="font-body-sm text-body-sm text-[#2C2A28]/60">Stress-free</p>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-[4/5] rounded-[32px] overflow-hidden shadow-ambient transform rotate-2 hover:rotate-0 transition-transform duration-500">
+<img alt="Veterinarian with dog" class="w-full h-full object-cover" data-alt="A warm, golden-hour photograph of a veterinarian gently examining a calm dog in a modern, sunlit clinic. The setting is organic and soothing, featuring soft natural light, warm wooden textures, and a potted plant in the background, embodying a premium, editorial aesthetic with high-key lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT6wA9lxqGg7Dvc3h_RfnMc__bVcO3FF3Qn4IVUw_-SrehFFbMUJECRVvtj81qR_grB7DCIwMXknWrWtEf_zg8oBncX3cYT-IokI5e0G2u6Trk5vb0MPxA_XmuOeajSrOMMD7hL1wxbvIj6ky5K55bMozs9wZjQJ8MR7WaR96b7zgFfQlW6J-g2GvSIPI8ISZmKjnl0V8loTdktiB65wKEF2pz0xqENCJAMHeNkpsmWoI-OpRgWwRvYlE3xSQbgdRLFmcErZh19Lq5"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-tertiary dark:bg-on-tertiary-fixed text-on-tertiary dark:text-tertiary-fixed w-full py-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="col-span-1 md:col-span-2">
+<div class="font-display-lg text-headline-sm text-on-tertiary mb-4">Paws &amp; Petals</div>
+<p class="font-body-sm text-body-sm opacity-80 mb-6 max-w-sm">Excellence in every heartbeat. Providing compassionate, advanced veterinary care in a calming environment.</p>
+<p class="font-body-sm text-body-sm opacity-60">© 2024 Paws &amp; Petals Veterinary Excellence. All rights reserved.</p>
+</div>
+<div>
+<h4 class="font-label-md text-label-md mb-4 opacity-50">Quick Links</h4>
+<ul class="space-y-2 font-body-sm text-body-sm">
+<li><a class="text-on-tertiary opacity-70 hover:text-secondary-container transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-tertiary opacity-70 hover:text-secondary-container transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md mb-4 opacity-50">Contact</h4>
+<ul class="space-y-2 font-body-sm text-body-sm">
+<li><a class="text-on-tertiary opacity-70 hover:text-secondary-container transition-colors" href="#">Emergency Care</a></li>
+<li><a class="text-on-tertiary opacity-70 hover:text-secondary-container transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body></html>

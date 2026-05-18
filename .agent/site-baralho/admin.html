@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Baralho Kuromi</title>
+    <!-- Configuração Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta de Cores Kuromi - Roxo e Preto */
+            --bg-color: #0f0a14;
+            --surface-color: #1a1523;
+            --surface-light: #2c243b;
+            --primary-color: #a855f7;
+            --primary-hover: #c084fc;
+            --text-main: #f3e8ff;
+            --text-muted: #9f8eb3;
+            --border-color: #3b2f4f;
+            --danger-color: #ef4444;
+            --safe-color: #10b981;
+            font-family: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- LOGIN SCREEN --- */
+        #login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            background-color: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .login-box h1 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        .error-msg {
+            color: var(--danger-color);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        /* --- DASHBOARD SCREEN --- */
+        #dashboard-screen {
+            display: none;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-export {
+            background-color: var(--surface-light);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            width: auto;
+            padding: 10px 20px;
+        }
+        
+        .btn-export:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-logout {
+            background-color: transparent;
+            border: 1px solid var(--danger-color);
+            color: var(--danger-color);
+            width: auto;
+            padding: 10px 20px;
+        }
+        
+        .btn-logout:hover {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        /* --- CARDS GRID --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background-color: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-card h3 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .stat-card .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* --- MAIN LAYOUT (FORM + CHARTS) --- */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 868px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Form Area */
+        .form-section {
+            background-color: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            height: fit-content;
+        }
+
+        .form-section h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Charts Layout */
+        .charts-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .chart-box.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .chart-box {
+            background-color: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .chart-box h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+        
+        .chart-container-inner {
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+
+        @media (max-width: 1024px) {
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+            .chart-box.full-width {
+                grid-column: auto;
+            }
+        }
+
+        /* --- TABLE LATEST SALES --- */
+        .table-section {
+            background-color: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .table-section h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        td {
+            font-size: 0.95rem;
+        }
+
+        .badge-pix { color: #32D195; font-weight: bold; }
+        .badge-dinheiro { color: #F59E0B; font-weight: bold; }
+        .badge-outro { color: #60A5FA; font-weight: bold; }
+
+        .btn-delete {
+            background-color: transparent;
+            color: var(--danger-color);
+            padding: 5px 10px;
+            width: auto;
+            border: 1px solid var(--danger-color);
+            font-size: 0.8rem;
+        }
+
+        .btn-delete:hover {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen">
+        <div class="login-box">
+            <h1>Kuromi Admin</h1>
+            <p style="color:var(--text-muted); margin-bottom: 1.5rem;">Acesso Restrito</p>
+            <input type="password" id="admin-pwd" placeholder="Digite a senha..." />
+            <button onclick="attemptLogin()">Entrar no Painel</button>
+            <p id="login-error" class="error-msg">Senha incorreta!</p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SCREEN -->
+    <div id="dashboard-screen">
+        <div class="header">
+            <h1>Kuromi Sales Dashboard</h1>
+            <div class="header-actions">
+                <button class="btn-export" onclick="exportDataToCSV()">⬇ Exportar CSV</button>
+                <button class="btn-logout" onclick="logout()">Sair</button>
+            </div>
+        </div>
+
+        <!-- STATS CARDS -->
+        <div class="cards-grid">
+            <div class="stat-card">
+                <h3>Total de Vendas</h3>
+                <div class="value" id="stat-total-vendas">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Unidades Vendidas</h3>
+                <div class="value" id="stat-total-unidades">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Faturamento</h3>
+                <div class="value" id="stat-faturamento">R$ 0,00</div>
+            </div>
+            <div class="stat-card">
+                <h3>Ticket Médio</h3>
+                <div class="value" id="stat-ticket">R$ 0,00</div>
+            </div>
+            <div class="stat-card">
+                <h3>Melhor Dia</h3>
+                <div class="value" style="font-size:1.3rem" id="stat-melhor-dia">-</div>
+            </div>
+        </div>
+
+        <!-- MAIN LAYOUT -->
+        <div class="main-layout">
+            
+            <!-- FORM RECORD SALE -->
+            <div class="form-section">
+                <h2>Registrar Venda (WPP)</h2>
+                <form id="sale-form" onsubmit="registerSale(event)">
+                    <div class="form-group">
+                        <label>Nome do Cliente</label>
+                        <input type="text" id="opt-nome" required placeholder="Ex: Maria" autocomplete="off"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Qtd. Unidades</label>
+                        <input type="number" id="opt-qtd" required value="1" min="1" autocomplete="off"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor Total (R$)</label>
+                        <input type="number" step="0.01" id="opt-valor" required value="59.90" autocomplete="off"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Forma de Pagamento</label>
+                        <select id="opt-pgto" required>
+                            <option value="PIX">PIX</option>
+                            <option value="Dinheiro">Dinheiro</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Observações</label>
+                        <textarea id="opt-obs" rows="2" placeholder="Opcional..."></textarea>
+                    </div>
+                    <button type="submit" style="margin-top: 1rem;">Registrar Venda</button>
+                </form>
+            </div>
+
+            <!-- CHARTS GRID -->
+            <div class="charts-section">
+                <div class="chart-box full-width">
+                    <h2>Faturamento (Últimos 30 dias)</h2>
+                    <div class="chart-container-inner">
+                        <canvas id="chart-linha-faturamento"></canvas>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h2>Vendas da Semana</h2>
+                    <div class="chart-container-inner">
+                        <canvas id="chart-barra-semana"></canvas>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h2>Formas de Pagamento</h2>
+                    <div class="chart-container-inner">
+                        <canvas id="chart-rosca-pgto"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-section">
+            <h2>Últimas 10 Vendas</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Cliente</th>
+                        <th>Qtd</th>
+                        <th>Valor (R$)</th>
+                        <th>Pagamento</th>
+                        <th>Obs</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Javascript populates here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- LOGIC & DATA (BACKEND SPECIALIST) -->
+    <script>
+        /* --- CONFIGS E SENHA --- */
+        const ADMIN_PWD = "kuromiadmin"; // HARDCODED PASSWORD (Requisito)
+        const DB_KEY = "kuromi_sales_db";
+
+        /* --- CHART INSTANCES --- */
+        let chartLinha, chartBarra, chartRosca;
+
+        /* --- INICIALIZAÇÃO --- */
+        document.addEventListener("DOMContentLoaded", () => {
+            // Verifica estado de login
+            const isLogged = sessionStorage.getItem("kuromi_logged");
+            if (isLogged) {
+                showDashboard();
+            } else {
+                document.getElementById('admin-pwd').addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') attemptLogin();
+                });
+            }
+        });
+
+        /* --- SISTEMA DE LOGIN --- */
+        function attemptLogin() {
+            const pwd = document.getElementById("admin-pwd").value;
+            if (pwd === ADMIN_PWD) {
+                sessionStorage.setItem("kuromi_logged", "true");
+                showDashboard();
+            } else {
+                document.getElementById("login-error").style.display = "block";
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem("kuromi_logged");
+            document.getElementById("login-screen").style.display = "flex";
+            document.getElementById("dashboard-screen").style.display = "none";
+            document.getElementById("admin-pwd").value = "";
+            document.getElementById("login-error").style.display = "none";
+        }
+
+        function showDashboard() {
+            document.getElementById("login-screen").style.display = "none";
+            document.getElementById("dashboard-screen").style.display = "block";
+            loadData();
+        }
+
+        /* --- CRUD BASE (LOCALSTORAGE) --- */
+        function getSales() {
+            const data = localStorage.getItem(DB_KEY);
+            return data ? JSON.parse(data) : [];
+        }
+
+        function saveSales(dataArray) {
+            localStorage.setItem(DB_KEY, JSON.stringify(dataArray));
+            loadData(); // Reativa toda a tela (Cards, Charts, Table)
+        }
+
+        function registerSale(e) {
+            e.preventDefault();
+            
+            const sale = {
+                id: Date.now().toString(),
+                data: new Date().toISOString(),
+                nome: document.getElementById("opt-nome").value,
+                qtd: parseInt(document.getElementById("opt-qtd").value),
+                valor: parseFloat(document.getElementById("opt-valor").value),
+                pgto: document.getElementById("opt-pgto").value,
+                obs: document.getElementById("opt-obs").value
+            };
+
+            const sales = getSales();
+            sales.unshift(sale); // Novo no topo
+            saveSales(sales);
+
+            // Clean Form
+            document.getElementById("opt-nome").value = "";
+            document.getElementById("opt-qtd").value = "1";
+            document.getElementById("opt-valor").value = "59.90";
+            document.getElementById("opt-pgto").value = "PIX";
+            document.getElementById("opt-obs").value = "";
+            
+            // Toast / FX opcional poderia vir aqui
+        }
+
+        function deleteSale(id) {
+            if (confirm("Tem certeza que deseja deletar esta venda? A ação não pode ser desfeita.")) {
+                const sales = getSales();
+                const updated = sales.filter(s => s.id !== id);
+                saveSales(updated);
+            }
+        }
+
+        /* --- CARREGAMENTO DE DADOS (FRONTEND / DATA VIZ) --- */
+        function loadData() {
+            const sales = getSales();
+            
+            updateCards(sales);
+            updateTable(sales);
+            updateCharts(sales);
+        }
+
+        /* --- 1. POPULAR CARDS (STATISTICS) --- */
+        function updateCards(sales) {
+            let totalVendas = sales.length;
+            let totalUnidades = 0;
+            let faturamento = 0;
+
+            const salesPerDay = {};
+
+            sales.forEach(s => {
+                totalUnidades += s.qtd;
+                faturamento += s.valor;
+
+                // Para o cálculo do Melhor Dia
+                const dataString = new Date(s.data).toLocaleDateString('pt-BR');
+                salesPerDay[dataString] = (salesPerDay[dataString] || 0) + s.valor;
+            });
+
+            const ticketMedio = totalVendas > 0 ? (faturamento / totalVendas) : 0;
+
+            // Encontrar O Melhor Dia
+            let melhorDiaStr = '-';
+            let maxFat = 0;
+            for (const [dia, valor] of Object.entries(salesPerDay)) {
+                if (valor > maxFat) {
+                    maxFat = valor;
+                    melhorDiaStr = `${dia} (R$ ${valor.toLocaleString('pt-BR', {minimumFractionDigits: 2})})`;
+                }
+            }
+
+            // Atribuir ao DOM
+            document.getElementById("stat-total-vendas").innerText = totalVendas;
+            document.getElementById("stat-total-unidades").innerText = totalUnidades;
+            document.getElementById("stat-faturamento").innerText = `R$ ${faturamento.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById("stat-ticket").innerText = `R$ ${ticketMedio.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById("stat-melhor-dia").innerText = melhorDiaStr;
+        }
+
+        /* --- 2. POPULAR TABELA --- */
+        function updateTable(sales) {
+            const tbody = document.getElementById("table-body");
+            tbody.innerHTML = "";
+
+            if (sales.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="empty-state">Nenhuma venda registrada ainda.</td></tr>`;
+                return;
+            }
+
+            // Mostraremos apenas as 10 mais recentes
+            const sliced = sales.slice(0, 10);
+
+            sliced.forEach(s => {
+                const dt = new Date(s.data);
+                const dataStr = dt.toLocaleDateString('pt-BR') + ' ' + dt.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+                const valorStr = `R$ ${s.valor.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits:2})}`;
+                
+                const badgeClass = `badge-${s.pgto.toLowerCase()}`;
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${dataStr}</td>
+                    <td><strong>${s.nome}</strong></td>
+                    <td>${s.qtd}</td>
+                    <td>${valorStr}</td>
+                    <td class="${badgeClass}">${s.pgto}</td>
+                    <td style="color:var(--text-muted); font-size:0.85rem">${s.obs || '-'}</td>
+                    <td><button class="btn-delete" onclick="deleteSale('${s.id}')">Deletar</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        /* --- 3. EXPORTAR CSV --- */
+        function exportDataToCSV() {
+            const sales = getSales();
+            if (sales.length === 0) {
+                alert("Não há dados para exportar.");
+                return;
+            }
+
+            const header = ["ID,Data,Nome,Quantidade,Valor,Pagamento,Observacao\n"];
+            const rows = sales.map(s => {
+                const dataLimpa = new Date(s.data).toLocaleString('pt-BR').replace(',', '');
+                const obsLimpa = s.obs ? s.obs.replace(/,/g, ' ') : '';
+                return `${s.id},${dataLimpa},${s.nome},${s.qtd},${s.valor},${s.pgto},${obsLimpa}\n`;
+            });
+
+            const csvContent = "data:text/csv;charset=utf-8," + header.concat(rows).join("");
+            const encodedUri = encodeURI(csvContent);
+            
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `kuromi_sales_${new Date().getTime()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        /* --- 4. GRÁFICOS (CHART.JS) --- */
+        function updateCharts(sales) {
+            
+            // Re-config colors that match our theme
+            Chart.defaults.color = '#9f8eb3';
+            Chart.defaults.borderColor = '#3b2f4f';
+
+            const purplePrimary = '#a855f7';
+            const purpleHover = '#c084fc';
+            
+            /* -- Preparar Dados: Gráfico de Rosca (Pagamento) -- */
+            let countPix=0, countDinheiro=0, countOutro=0;
+            sales.forEach(s => {
+                if (s.pgto === 'PIX') countPix++;
+                else if (s.pgto === 'Dinheiro') countDinheiro++;
+                else countOutro++;
+            });
+
+            if(chartRosca) chartRosca.destroy();
+            const ctxRosca = document.getElementById('chart-rosca-pgto').getContext('2d');
+            chartRosca = new Chart(ctxRosca, {
+                type: 'doughnut',
+                data: {
+                    labels: ['PIX', 'Dinheiro', 'Outro'],
+                    datasets: [{
+                        data: [countPix, countDinheiro, countOutro],
+                        backgroundColor: ['#32D195', '#F59E0B', '#60A5FA'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    cutout: '70%'
+                }
+            });
+
+            /* -- Preparar Dados: Gráfico de Linha (Faturamento 30 Dias) -- */
+            // Agrupar por data (YYYY-MM-DD para ordernar certo)
+            const mapDias = {};
+            const agora = new Date();
+            // Pré-populando os ultimos 10 dias no minímo, para o grafico não ficar feio caso zero vendas
+            for(let i=10; i>=0; i--) {
+                const d = new Date();
+                d.setDate(agora.getDate() - i);
+                const str = d.toISOString().split('T')[0];
+                mapDias[str] = 0;
+            }
+
+            sales.forEach(s => {
+                const str = new Date(s.data).toISOString().split('T')[0];
+                if (mapDias[str] !== undefined || true) { // Se não tiver a key, cria
+                    mapDias[str] = (mapDias[str] || 0) + s.valor;
+                }
+            });
+
+            const sortDates = Object.keys(mapDias).sort();
+            // Pegar apenas ultimos 30 se passar
+            const topDates = sortDates.slice(-30);
+            
+            const lineLabels = topDates.map(dateStr => {
+                const [y, m, d] = dateStr.split('-');
+                return `${d}/${m}`;
+            });
+            const lineData = topDates.map(d => mapDias[d]);
+
+            if(chartLinha) chartLinha.destroy();
+            const ctxLinha = document.getElementById('chart-linha-faturamento').getContext('2d');
+            chartLinha = new Chart(ctxLinha, {
+                type: 'line',
+                data: {
+                    labels: lineLabels,
+                    datasets: [{
+                        label: 'Faturamento Diário (R$)',
+                        data: lineData,
+                        borderColor: purplePrimary,
+                        backgroundColor: 'rgba(168, 85, 247, 0.2)',
+                        borderWidth: 3,
+                        pointBackgroundColor: purpleHover,
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+
+            /* -- Preparar Dados: Gráfico de Barras (Dias da Semana) -- */
+            const countSemana = [0, 0, 0, 0, 0, 0, 0]; // Dom, Seg, Ter, Qua, Qui, Sex, Sab
+            sales.forEach(s => {
+                const diaDaSemanaIndex = new Date(s.data).getDay();
+                countSemana[diaDaSemanaIndex]++;
+            });
+
+            // Reorganizando para Seg-Dom ao invés de Dom-Sab
+            const labelsSemana = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+            const dataSemana = [
+                countSemana[1], countSemana[2], countSemana[3], countSemana[4],
+                countSemana[5], countSemana[6], countSemana[0]
+            ];
+
+            if(chartBarra) chartBarra.destroy();
+            const ctxBarra = document.getElementById('chart-barra-semana').getContext('2d');
+            chartBarra = new Chart(ctxBarra, {
+                type: 'bar',
+                data: {
+                    labels: labelsSemana,
+                    datasets: [{
+                        label: 'Unidades Vendidas',
+                        data: dataSemana,
+                        backgroundColor: purplePrimary,
+                        borderRadius: 6,
+                        hoverBackgroundColor: purpleHover
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+/* CSS Reset & Variables */
+:root {
+    --color-cream: #FDFBF7;
+    --color-cream-dark: #F5EFE6;
+    --color-forest: #1A3622;
+    --color-forest-light: #2C5236;
+    --color-terracotta: #C45A42;
+    --color-terracotta-light: #D9765F;
+    --color-text-body: #4A554E;
+    
+    --font-serif: 'Fredoka', sans-serif;
+    --font-sans: 'Nunito', sans-serif;
+    
+    --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-text-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Section Header */
+.team-section {
+    padding: 100px 5%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.team-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 80px;
+}
+
+.team-subtitle {
+    display: block;
+    color: var(--color-terracotta);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.team-title {
+    font-family: var(--font-serif);
+    color: var(--color-forest);
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.team-description {
+    font-size: 1.125rem;
+    color: var(--color-text-body);
+}
+
+/* Professional Cards */
+.team-container {
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+}
+
+.professional-card {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease-out, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.professional-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.professional-card.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Image Half */
+.professional-image {
+    flex: 1;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: var(--color-cream-dark);
+    aspect-ratio: 4/5;
+    box-shadow: 0 20px 40px rgba(26, 54, 34, 0.08);
+}
+
+.professional-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(26, 54, 34, 0.2), transparent);
+    z-index: 1;
+}
+
+.professional-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.8s ease;
+}
+
+.professional-card:hover .professional-image img {
+    transform: scale(1.03);
+}
+
+/* Content Half */
+.professional-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.professional-header {
+    margin-bottom: 32px;
+}
+
+.professional-name {
+    font-family: var(--font-serif);
+    font-size: 2.75rem;
+    color: var(--color-forest);
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.professional-specialty {
+    font-size: 1.125rem;
+    color: var(--color-terracotta);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.professional-crmv {
+    font-size: 0.875rem;
+    color: var(--color-text-body);
+    opacity: 0.7;
+    font-family: monospace;
+}
+
+.professional-bio {
+    font-size: 1.125rem;
+    margin-bottom: 40px;
+    color: var(--color-text-body);
+    border-left: 3px solid var(--color-cream-dark);
+    padding-left: 24px;
+}
+
+.professional-details {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.details-title {
+    font-family: var(--font-serif);
+    color: var(--color-forest);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+/* Qualifications List */
+.qualifications ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.qualifications li {
+    position: relative;
+    padding-left: 28px;
+    font-size: 1rem;
+    color: var(--color-text-body);
+}
+
+.qualifications li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-terracotta);
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.stat-item {
+    background: var(--color-cream-dark);
+    padding: 24px 20px;
+    border-radius: 12px;
+    text-align: center;
+    transition: var(--transition-smooth);
+}
+
+.stat-item:hover {
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(26, 54, 34, 0.05);
+    transform: translateY(-5px);
+}
+
+.stat-number {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    color: var(--color-forest);
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--color-text-body);
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .professional-card,
+    .professional-card.reverse {
+        flex-direction: column;
+        gap: 48px;
+    }
+
+    .professional-image {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        aspect-ratio: 1/1; /* More square on tablet */
+    }
+
+    .professional-content {
+        width: 100%;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .team-title {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .team-section {
+        padding: 60px 5%;
+    }
+
+    .team-container {
+        gap: 80px;
+    }
+
+    .team-title {
+        font-size: 2.5rem;
+    }
+
+    .professional-name {
+        font-size: 2.25rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .stat-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+        text-align: left;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .professional-image {
+        aspect-ratio: 4/5;
+        border-radius: 12px;
+    }
+
+    .team-title {
+        font-size: 2rem;
+    }
+
+    .professional-bio {
+        padding-left: 16px;
+        font-size: 1rem;
+    }
+
+    .qualifications li {
+        font-size: 0.9375rem;
+    }
+}
